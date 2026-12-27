@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arkedia — Café &amp; Restaurant, Golaghat | Rolls, Pizza, Sandwiches &amp; More</title>
+<meta name="description" content="Arkedia Café & Restaurant in Golaghat. Rolls, sandwiches, fries, pizza, pasta and more — every evening. Call +91 84865 41003 to order.">
+<style>
+:root{--ink:#211712;--muted:#7a6a5f;--cream:#fff8ee;--paper:#fffdf8;--line:#eadbc8;--red:#c0392b;--green:#1e7a34;--saffron:#e67e22;--tomato:#d94f30;--dark:#2b1d16;--gold:#f2b544}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.topbar{background:var(--dark);color:#ffe9c9;text-align:center;font-size:13px;padding:8px 16px;letter-spacing:.02em}
+.topbar strong{color:var(--gold)}
+header{position:sticky;top:0;z-index:50;background:rgba(255,248,238,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.header-in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:16px;padding:12px 20px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo-mark{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7c873,var(--tomato) 62%,#9e2b1d);display:grid;place-items:center;color:#fff;font-family:Georgia,serif;font-size:24px;font-weight:800;box-shadow:0 4px 14px rgba(217,79,48,.35)}
+.logo b{font-family:Georgia,"Times New Roman",serif;font-size:26px;letter-spacing:.06em;line-height:1}
+.logo span{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+nav{display:flex;gap:20px;font-size:14px;font-weight:600}
+nav a:hover{color:var(--tomato)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px}
+.btn.light{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.primary{background:var(--tomato);border-color:var(--tomato)}
+.btn:hover{filter:brightness(1.07)}
+.cart-btn{position:relative;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-weight:700}
+.cart-count{position:absolute;top:-7px;right:-7px;background:var(--tomato);color:#fff;min-width:22px;height:22px;border-radius:999px;font-size:12px;display:grid;place-items:center;padding:0 5px}
+.hero{background:radial-gradient(900px 500px at 85% -10%,#f7c87355,transparent),linear-gradient(135deg,#2b1d16,#4a2415 55%,#7a2e16);color:#fff8ee}
+.hero-in{max-width:1180px;margin:auto;padding:56px 20px 64px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--gold);font-weight:800}
+.hero h1{font-family:Georgia,serif;font-size:clamp(42px,7vw,76px);line-height:.98;margin:14px 0 16px}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{font-size:18px;color:#f3e2cf;max-width:560px;margin:0 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.chip{border:1px solid #ffffff44;background:#ffffff14;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-card{background:#fff8ee;color:var(--ink);border-radius:20px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.hero-card h3{margin:0 0 6px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--tomato)}
+.hero-card .big{font-family:Georgia,serif;font-size:28px;line-height:1.15;margin-bottom:14px}
+.spec{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px dashed var(--line);font-size:14px}
+.spec span{color:var(--muted)} .spec b{text-align:right}
+.plate{margin-top:18px;background:var(--dark);color:#ffe9c9;border-radius:14px;padding:14px 16px;font-size:13px;display:flex;gap:12px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 5px #4ade8022;flex:none}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.section{padding:44px 0 8px}
+.section h2{font-family:Georgia,serif;font-size:34px;margin:0 0 8px}
+.section .sub{color:var(--muted);max-width:640px;margin:0}
+.highlights{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.hl{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hl .ic{font-size:24px;margin-bottom:8px}
+.hl b{display:block;margin-bottom:4px}.hl p{margin:0;color:var(--muted);font-size:14px}
+.toolbar{position:sticky;top:69px;z-index:40;background:var(--cream);padding:16px 0 10px;border-bottom:1px solid var(--line)}
+.search-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px}
+.search input{border:none;outline:none;flex:1;font:inherit;background:transparent}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{border:none;background:transparent;padding:7px 14px;border-radius:999px;font-weight:700;font-size:13px;color:var(--muted)}
+.seg button.active{background:var(--ink);color:#fff}
+.seg button.active.veg{background:var(--green)} .seg button.active.nonveg{background:var(--red)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--muted);align-items:center;flex-wrap:wrap}
+.mark{display:inline-grid;place-items:center;width:16px;height:16px;border:2px solid;border-radius:4px;background:#fff;vertical-align:-3px;margin-right:5px}
+.mark::after{content:"";width:7px;height:7px;border-radius:50%}
+.mark.veg{border-color:var(--green)} .mark.veg::after{background:var(--green)}
+.mark.nonveg{border-color:var(--red)} .mark.nonveg::after{background:var(--red)}
+.catnav{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 6px;scrollbar-width:none}
+.catnav::-webkit-scrollbar{display:none}
+.catnav button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px}
+.catnav button.active{background:var(--tomato);border-color:var(--tomato);color:#fff}
+.cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:34px 0 6px;flex-wrap:wrap}
+.cat-head h3{font-family:Georgia,serif;font-size:26px;margin:0}
+.cat-head span{color:var(--muted);font-size:13px}
+.cat-note{color:var(--muted);font-size:14px;margin:2px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;transition:.15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(43,29,22,.10)}
+.card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h4{margin:0;font-size:16px;line-height:1.3}
+.card .note{color:var(--muted);font-size:13px}
+.price{font-weight:800;font-size:16px}
+.price small{color:var(--muted);font-weight:500}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
+.size-sel{display:flex;gap:6px}
+.size-sel button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800}
+.size-sel button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.add-btn{border:none;background:var(--tomato);color:#fff;padding:9px 16px;border-radius:999px;font-weight:800}
+.stepper{display:flex;align-items:center;gap:2px;background:var(--tomato);border-radius:999px;color:#fff;padding:3px}
+.stepper button{width:32px;height:32px;border:none;border-radius:50%;background:#ffffff22;color:#fff;font-size:18px;font-weight:800}
+.stepper b{min-width:26px;text-align:center}
+.empty{border:1px dashed var(--line);background:#fff;border-radius:16px;padding:36px;text-align:center;color:var(--muted);margin:28px 0}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px}
+.panel h3{font-family:Georgia,serif;font-size:24px;margin:0 0 10px}
+.panel p{color:var(--muted);margin:0 0 10px}
+.bigphone{font-size:26px;font-weight:800;letter-spacing:.02em}
+footer{background:var(--dark);color:#d8c3ae;margin-top:56px;padding:36px 0}
+.footer-in{max-width:1180px;margin:auto;padding:0 20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px}
+footer b{color:#fff;font-family:Georgia,serif;font-size:20px;letter-spacing:.05em}
+
+.card{padding:0;overflow:hidden}
+.card-img{position:relative;height:185px;background:linear-gradient(135deg,#f7c873,#d94f30);flex:none}
+.card-img img{width:100%;height:100%;object-fit:cover;display:block}
+.card-img .veg-badge{position:absolute;top:10px;left:10px;background:#fff;border-radius:8px;padding:3px 6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.card-img .price-badge{position:absolute;bottom:10px;left:10px;background:rgba(33,23,18,.88);color:#fff;padding:5px 11px;border-radius:999px;font-weight:800;font-size:14px}
+.card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body .card-bottom{margin-top:auto}
+.cart-thumb{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;background:#eadbc8}
+.cart-line .top{align-items:center}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.gallery figure{margin:0;border-radius:16px;overflow:hidden;position:relative;height:190px}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery figcaption{position:absolute;left:12px;bottom:12px;background:rgba(33,23,18,.85);color:#fff;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.gallery{grid-template-columns:1fr 1fr}.gallery figure{height:150px}.card-img{height:175px}}
+
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(20,12,8,.55);z-index:80;opacity:0;pointer-events:none;transition:.2s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:var(--cream);z-index:90;transform:translateX(105%);transition:.25s;display:flex;flex-direction:column;box-shadow:-16px 0 40px rgba(0,0,0,.25)}
+.drawer.open{transform:none}
+.drawer-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.drawer-head h3{margin:0;font-family:Georgia,serif;font-size:24px}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px}
+.drawer-body{overflow:auto;padding:16px 20px;flex:1}
+.cart-line{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.cart-line .top{display:flex;justify-content:space-between;gap:10px}
+.cart-line small{color:var(--muted)}
+.mini-stepper{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;background:var(--cream);padding:2px;margin-top:8px}
+.mini-stepper button{width:28px;height:28px;border:none;border-radius:50%;background:#fff;font-weight:800}
+.mini-stepper b{min-width:24px;text-align:center;font-size:14px}
+.field{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:#fff;margin-bottom:10px}
+.drawer-foot{padding:16px 20px;border-top:1px solid var(--line);background:#fff}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin-bottom:12px}
+.drawer-foot .btn{width:100%;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;z-index:120;font-weight:700;font-size:14px;transition:.25s;opacity:0}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.fab{text-decoration:none;position:fixed;right:16px;bottom:16px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25a244;color:#fff;display:grid;place-items:center;font-size:24px;box-shadow:0 10px 24px rgba(0,0,0,.3);border:none}
+@media(max-width:900px){.hero-in{grid-template-columns:1fr}.highlights{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.visit{grid-template-columns:1fr}nav{display:none}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.highlights{grid-template-columns:1fr 1fr}.logo b{font-size:21px}.call-btn{display:none}.toolbar{top:65px}}
+</style>
+</head>
+<body>
+<div class="topbar">Open <strong>every evening</strong> in Golaghat &nbsp;·&nbsp; Call to order: <a href="tel:+918486541003"><strong>+91 84865 41003</strong></a></div>
+
+<header>
+  <div class="header-in">
+    <a class="logo" href="#top"><span class="logo-mark">A</span><span><b>ARKEDIA</b><span>Café &amp; Restaurant</span></span></a>
+    <nav><a href="#menu">Menu</a><a href="#about">About</a><a href="#visit">Visit us</a></nav>
+    <a class="btn primary call-btn" href="tel:+918486541003">☎ +91 84865 41003</a>
+    <button class="cart-btn" id="cartOpen" aria-label="Open cart">🛒 Cart <span class="cart-count" id="cartCount" style="display:none">0</span></button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-in">
+    <div>
+      <div class="eyebrow">Golaghat · Assam · Every evening</div>
+      <h1>Good food,<br><em>every evening.</em></h1>
+      <p>Rolls, sandwiches, fries, pizza and more — made fresh at Arkedia Café &amp; Restaurant. Pick your favourites, build your order, and just call or WhatsApp it in.</p>
+      <div class="hero-ctas">
+        <a class="btn primary" href="#menu">Browse the menu ↓</a>
+        <a class="btn light" href="tel:+918486541003">Call to order</a>
+      </div>
+      <div class="chips"><span class="chip">🌯 Rolls</span><span class="chip">🍕 Pizza</span><span class="chip">🥪 Sandwiches</span><span class="chip">🍟 Fries</span><span class="chip">🍝 Pasta</span><span class="chip">🌭 Hot dogs</span><span class="chip">🥙 Pita pockets</span></div>
+    </div>
+    <div class="hero-card">
+      <h3>Tonight at Arkedia</h3>
+      <div class="big">Your evening favourites, all in one place.</div>
+      <div class="spec"><span>Open</span><b>Every evening</b></div>
+      <div class="spec"><span>Where</span><b>Golaghat, Assam</b></div>
+      <div class="spec"><span>Order on call / WhatsApp</span><b>+91 84865 41003</b></div>
+      <div class="spec"><span>Menu</span><b>149 items · 13 categories</b></div>
+      <div class="plate"><span class="dot"></span><span><span class="mark veg"></span> Veg &nbsp; <span class="mark nonveg"></span> Non-veg — look for the marker on every dish.</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="section" id="about">
+    <h2>Rolls, pizza &amp; everything in between</h2>
+    <p class="sub">From blooming onions and smoky tikkas to deep-dish pizza and creamy pasta — Arkedia is Golaghat&rsquo;s evening adda for snacks, wraps and comfort food.</p>
+    
+    <div class="gallery">
+      <figure><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700&q=80&auto=format&fit=crop" alt="Chicken Pizza" loading="lazy"><figcaption>🍕 Chicken Pizza</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?w=700&q=80&auto=format&fit=crop" alt="Loaded Fries" loading="lazy"><figcaption>🍟 Loaded Fries</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=700&q=80&auto=format&fit=crop" alt="Sandwiches" loading="lazy"><figcaption>🥪 Sandwiches</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=700&q=80&auto=format&fit=crop" alt="Pasta" loading="lazy"><figcaption>🍝 Pasta</figcaption></figure>
+    </div>
+    <div class="highlights">
+      <div class="hl"><div class="ic">🌯</div><b>Rolls &amp; wraps</b><p>Paneer, chicken, egg and noodles rolls, plus pita pockets with hummus.</p></div>
+      <div class="hl"><div class="ic">🍕</div><b>Pizza nights</b><p>17 chicken pizzas in Small (4 slices) and Medium (8 slices).</p></div>
+      <div class="hl"><div class="ic">🍟</div><b>Fries, loaded</b><p>Peri peri, cheese, pizza fries and the famous blooming onion.</p></div>
+      <div class="hl"><div class="ic">🥪</div><b>Sandwiches &amp; more</b><p>Grilled sandwiches, hot dogs, garlic bread, roti &amp; naan, and pasta.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="menu">
+    <h2>Menu</h2>
+    <p class="sub">Search, filter veg / non-veg, tap <b>Add +</b> to build your order — then send it to us on WhatsApp or call.</p>
+
+    <div class="toolbar">
+      <div class="search-row">
+        <label class="search">🔍 <input id="search" type="search" placeholder="Search paneer tikka, fries, pizza…" aria-label="Search menu"></label>
+        <div class="seg" role="tablist" aria-label="Filter by veg or non-veg">
+          <button data-filter="all" class="active">All</button>
+          <button data-filter="veg" class="veg">● Veg</button>
+          <button data-filter="nonveg" class="nonveg">● Non-veg</button>
+        </div>
+        <div class="legend"><span><span class="mark veg"></span>Veg</span><span><span class="mark nonveg"></span>Non-veg</span></div>
+      </div>
+      <div class="catnav" id="catnav"></div>
+    </div>
+
+    <div id="menuRoot"></div>
+    <div class="empty" id="empty" style="display:none"><b>No dishes match your search.</b><br>Try a different word, or clear the veg filter.</div>
+  </section>
+
+  <section class="section" id="visit">
+    <h2>Visit us</h2>
+    <p class="sub">Drop by in the evening, or place your order ahead — we&rsquo;ll have it ready.</p>
+    <div class="visit">
+      <div class="panel">
+        <h3>Arkedia Café &amp; Restaurant</h3>
+        <p>📍 Golaghat, Assam</p>
+        <p>🕐 Open every evening</p>
+        <p>Rolls · Sandwiches · Fries · Pizza · Pasta · Hot dogs · Pita pockets · Snacks · Breads &amp; roti</p>
+      </div>
+      <div class="panel">
+        <h3>Order ahead</h3>
+        <p>Call or WhatsApp your order:</p>
+        <p class="bigphone"><a href="tel:+918486541003">+91 84865 41003</a></p>
+        <p><a class="btn primary" href="https://wa.me/918486541003?text=Hi%20Arkedia!%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener">💬 Order on WhatsApp</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-in">
+    <div><b>ARKEDIA</b><br>Café &amp; Restaurant · Golaghat, Assam<br>Open every evening</div>
+    <div>Order: <a href="tel:+918486541003" style="color:#f2b544;font-weight:700">+91 84865 41003</a><br><span class="mark veg"></span> Veg &nbsp;<span class="mark nonveg"></span> Non-veg</div>
+    <div>Menu prices as listed.<br>Pizza: Small = 4 slices · Medium = 8 slices.</div>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="https://wa.me/918486541003?text=Hi%20Arkedia!%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener" aria-label="Order on WhatsApp" title="Order on WhatsApp">💬</a>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Your order">
+  <div class="drawer-head"><h3>Your order</h3><button class="icon-btn" id="cartClose" aria-label="Close cart">✕</button></div>
+  <div class="drawer-body">
+    <div id="cartLines"></div>
+    <div id="cartEmpty" style="text-align:center;color:var(--muted);padding:28px 0">Your cart is empty.<br><br><button class="btn primary" id="browseBtn">Browse the menu</button></div>
+    <div id="orderForm" style="display:none;margin-top:16px">
+      <input class="field" id="custName" placeholder="Your name (optional)">
+      <textarea class="field" id="custAddr" rows="3" placeholder="Delivery / pickup note (optional) — e.g. Pickup at 7:30 pm"></textarea>
+    </div>
+  </div>
+  <div class="drawer-foot" id="drawerFoot" style="display:none">
+    <div class="total"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <a class="btn primary" id="waOrder" href="https://wa.me/918486541003?text=Hi%20Arkedia!%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener" style="background:#1faa55;border-color:#1faa55">💬 Send order on WhatsApp</a>
+    <div style="text-align:center;font-size:12px;color:var(--muted);margin:2px 0 8px">WhatsApp nahi khula? <a href="https://wa.me/918486541003" target="_blank" rel="noopener" style="color:#1faa55;font-weight:700;text-decoration:underline">wa.me/918486541003</a> par tap karo<br><span style="opacity:.8">(Chat preview ke andar WhatsApp block hota hai — live website par bilkul chalega)</span></div>
+    <a class="btn light" href="tel:+918486541003" style="width:100%">☎ Or call +91 84865 41003</a>
+  </div>
+</aside>
+<div class="toast" id="toast">Added to cart</div>
+
+<script>
+
+const U = id => `https://images.unsplash.com/photo-${id}?w=700&q=80&auto=format&fit=crop`;
+const IMG = {
+  pizza:["1513104890138-7c749659a591","1574071318508-1cdbab80d002","1565299624946-b28f40a0ae38","1604382354936-07c5d9983bd3","1593560708920-61dd98c46a4e","1628840042765-356cda07504e","1585238342024-78d387f4a707","1571407970349-bc81e7e96d47"].map(U),
+  fries:["1541592106381-b31e9677c0e5","1573080496219-bb080dd4f877","1585109649139-366815a0d713","1630384060421-cb20d0e0649d","1571091718767-18b5b1457add"].map(U),
+  sandwich:["1528735602780-2552fd46c7af","1550507992-eb63ffee0847","1509722747041-616f39b57569","1475090169767-40ed8d18f67d","1550507992-eb63ffee0847"].map(U),
+  pasta:["1621996346565-e3dbc646d9a9","1563379926898-05f4575a45d8","1473093295043-cdd812d0e601","1551183053-bf91a1d81141","1595295333158-4742f28fbd85","1585032226651-759b368d7246"].map(U),
+  rolls:["1565299585323-38d6b0865b47","1552332386-f8dd00dc2f85","1626700051175-6818013e1d4f","1603360946369-dc9bb6258143","1529042410759-befb1204b468","1606755962773-d324e0a13086"].map(U),
+  paneer:["1631452180519-c014fe946bc7","1565557623262-b51c2513a641","1585937421612-70a008356fbe","1631515243349-e0cb75fb8d3a","1606491956689-2ea866880c84","1599487488170-d11ec9c172f0","1610057099443-fde8c4d50f91"].map(U),
+  chicken:["1555939594-58d7cb561ad1","1599487488170-d11ec9c172f0","1562967914-608f82629710","1626082927389-6cd097cdc6ec","1569058242253-92a9c755a0ec","1604908176997-125f25cc6f3d","1626645738196-c2a7c87a8f58","1610057099443-fde8c4d50f91"].map(U),
+  hotdog:["1619740455993-9e612b1af08a","1599599810769-bcde5a160d32","1561758033-d89a9ad46330","1571091718767-18b5b1457add","1550547660-d9450f859349"].map(U),
+  bread:["1565557623262-b51c2513a641","1585937421612-70a008356fbe","1601050690597-df0568f70950","1626132647523-66f5bf380027","1484723091739-30a097e8f929"].map(U),
+  veg:["1546069901-ba9599a7e63c","1512621776951-a57141f2eefd","1607532941433-304659e8198a","1574484284002-952d92456975"].map(U),
+  samosa:["1601050690597-df0568f70950","1599487488170-d11ec9c172f0","1606491956689-2ea866880c84","1631452180519-c014fe946bc7"].map(U)
+};
+function imgFor(it){
+  const n=(it.name+" "+it.cat).toLowerCase();
+  let pool;
+  if(it.cat==="Chicken pizza" || n.includes("pizza")) pool=IMG.pizza;
+  else if(n.includes("hot dog")) pool=IMG.hotdog;
+  else if(n.includes("pasta")||n.includes("penne")||n.includes("spaghetti")) pool=IMG.pasta;
+  else if(n.includes("fries")||n.includes("blooming onion")||n.includes("cheese sticks")) pool=IMG.fries;
+  else if(n.includes("garlic bread")||n.includes("naan")||n.includes("roti")||n.includes("bread roll")) pool=IMG.bread;
+  else if(n.includes("coleslaw")||n.includes("cabbage")||n.includes("salad")) pool=IMG.veg;
+  else if(n.includes("pakora")) pool=IMG.samosa;
+  else if(n.includes("sandwich")) pool=IMG.sandwich;
+  else if(n.includes("roll")||n.includes("shawarma")||n.includes("pita")) pool=IMG.rolls;
+  else if(it.type==="veg" && (n.includes("paneer")||n.includes("mushroom")||n.includes("corn")||n.includes("baby corn"))) pool=IMG.paneer;
+  else if(it.type==="nonveg") pool=IMG.chicken;
+  else if(it.cat==="Fries") pool=IMG.fries;
+  else pool=IMG.veg;
+  return pool[it.id % pool.length];
+}
+
+const MENU = [{"id": 0, "cat": "Fries", "name": "Blooming onion", "price": 40, "type": "veg", "note": ""}, {"id": 1, "cat": "Fries", "name": "Mayo blooming onion", "price": 60, "type": "veg", "note": ""}, {"id": 2, "cat": "Fries", "name": "Spicy blooming onion", "price": 80, "type": "veg", "note": ""}, {"id": 3, "cat": "Fries", "name": "Dual mayo blooming onion", "price": 100, "type": "veg", "note": ""}, {"id": 4, "cat": "Fries", "name": "French fries", "price": 70, "type": "veg", "note": ""}, {"id": 5, "cat": "Fries", "name": "Peri peri fries", "price": 120, "type": "veg", "note": ""}, {"id": 6, "cat": "Fries", "name": "Salt & pepper fries", "price": 70, "type": "veg", "note": ""}, {"id": 7, "cat": "Fries", "name": "Masala sprinkle fries", "price": 90, "type": "veg", "note": ""}, {"id": 8, "cat": "Fries", "name": "Cheese fries", "price": 90, "type": "veg", "note": ""}, {"id": 9, "cat": "Fries", "name": "Mayo fries", "price": 140, "type": "veg", "note": ""}, {"id": 10, "cat": "Fries", "name": "Fried cheese sticks", "price": 140, "type": "veg", "note": ""}, {"id": 11, "cat": "Fries", "name": "Pizza fries", "price": 180, "type": "veg", "note": ""}, {"id": 12, "cat": "Fries", "name": "Veggies fries bowl", "price": 250, "type": "veg", "note": ""}, {"id": 13, "cat": "Fries", "name": "Chicken fries bowl", "price": 280, "type": "nonveg", "note": ""}, {"id": 14, "cat": "Veg snacks", "name": "Paneer tikka", "price": 280, "type": "veg", "note": "8 pc"}, {"id": 15, "cat": "Veg snacks", "name": "Tandoori paneer", "price": 190, "type": "veg", "note": "6 pc"}, {"id": 16, "cat": "Veg snacks", "name": "Paneer pakora", "price": 150, "type": "veg", "note": "5 pc"}, {"id": 17, "cat": "Veg snacks", "name": "Paneer dry fry", "price": 120, "type": "veg", "note": "4 pc"}, {"id": 18, "cat": "Veg snacks", "name": "Malai paneer tikka", "price": 220, "type": "veg", "note": "6 pc"}, {"id": 19, "cat": "Veg snacks", "name": "Chilli paneer dry", "price": 220, "type": "veg", "note": "6 pc"}, {"id": 20, "cat": "Veg snacks", "name": "Veg pakora", "price": 180, "type": "veg", "note": "6 pc"}, {"id": 21, "cat": "Veg snacks", "name": "Honey chilli baby corn", "price": 160, "type": "veg", "note": ""}, {"id": 22, "cat": "Veg snacks", "name": "Chilli mushrooms", "price": 190, "type": "veg", "note": ""}, {"id": 23, "cat": "Veg snacks", "name": "Creamy mushrooms and tomato", "price": 240, "type": "veg", "note": ""}, {"id": 24, "cat": "Non-veg snacks", "name": "Chicken stuffed lollipop", "price": 180, "type": "nonveg", "note": "4 pc"}, {"id": 25, "cat": "Non-veg snacks", "name": "KFC style leg piece", "price": 70, "type": "nonveg", "note": ""}, {"id": 26, "cat": "Non-veg snacks", "name": "Kurkure chicken leg", "price": 80, "type": "nonveg", "note": ""}, {"id": 27, "cat": "Non-veg snacks", "name": "Spicy saucy leg piece", "price": 90, "type": "nonveg", "note": ""}, {"id": 28, "cat": "Non-veg snacks", "name": "Chicken tikka", "price": 220, "type": "nonveg", "note": "8 pc"}, {"id": 29, "cat": "Non-veg snacks", "name": "Chicken malai tikka", "price": 220, "type": "nonveg", "note": "8 pc"}, {"id": 30, "cat": "Non-veg snacks", "name": "Chicken hariali tikka", "price": 220, "type": "nonveg", "note": "8 pc"}, {"id": 31, "cat": "Non-veg snacks", "name": "3 in 1 BBQ stick", "price": 220, "type": "nonveg", "note": "8 pc"}, {"id": 32, "cat": "Non-veg snacks", "name": "Minced chicken candy stick", "price": 180, "type": "nonveg", "note": "4 pc"}, {"id": 33, "cat": "Non-veg snacks", "name": "Chicken bucket", "price": 160, "type": "nonveg", "note": "4 pc"}, {"id": 34, "cat": "Non-veg snacks", "name": "Chicken pakora dry", "price": 120, "type": "nonveg", "note": "8 pc"}, {"id": 35, "cat": "Non-veg snacks", "name": "Chicken pakora saucy", "price": 130, "type": "nonveg", "note": "8 pc"}, {"id": 36, "cat": "Non-veg snacks", "name": "Chicken crispy crunchy pakora", "price": 150, "type": "nonveg", "note": "8 pc"}, {"id": 37, "cat": "Non-veg snacks", "name": "Korean chicken", "price": 150, "type": "nonveg", "note": "6 pc"}, {"id": 38, "cat": "Non-veg snacks", "name": "Chicken buffalo wings", "price": 160, "type": "nonveg", "note": "5 pc"}, {"id": 39, "cat": "Veg sandwiches", "name": "Veg farm house", "price": 120, "type": "veg", "note": ""}, {"id": 40, "cat": "Veg sandwiches", "name": "Veg coleslaw grill", "price": 80, "type": "veg", "note": ""}, {"id": 41, "cat": "Veg sandwiches", "name": "Tandoori mayo paneer", "price": 100, "type": "veg", "note": ""}, {"id": 42, "cat": "Veg sandwiches", "name": "Corn & cheese", "price": 150, "type": "veg", "note": ""}, {"id": 43, "cat": "Veg sandwiches", "name": "Cheese sandwich", "price": 140, "type": "veg", "note": ""}, {"id": 44, "cat": "Veg sandwiches", "name": "Pizza sandwich", "price": 130, "type": "veg", "note": ""}, {"id": 45, "cat": "Veg sandwiches", "name": "Paneer chilli cheese", "price": 130, "type": "veg", "note": ""}, {"id": 46, "cat": "Veg sandwiches", "name": "Paneer zinger chipotle", "price": 160, "type": "veg", "note": ""}, {"id": 47, "cat": "Veg sandwiches", "name": "Paneer makhani", "price": 120, "type": "veg", "note": ""}, {"id": 48, "cat": "Veg sandwiches", "name": "Shredded cabbage & carrot raw", "price": 70, "type": "veg", "note": ""}, {"id": 49, "cat": "Non-veg sandwiches", "name": "Chicken farm house", "price": 140, "type": "nonveg", "note": ""}, {"id": 50, "cat": "Non-veg sandwiches", "name": "Chicken coleslaw grill", "price": 100, "type": "nonveg", "note": ""}, {"id": 51, "cat": "Non-veg sandwiches", "name": "Tandoori mayo chicken", "price": 120, "type": "nonveg", "note": ""}, {"id": 52, "cat": "Non-veg sandwiches", "name": "Chicken cheese", "price": 140, "type": "nonveg", "note": ""}, {"id": 53, "cat": "Non-veg sandwiches", "name": "Chicken chilli cheese", "price": 150, "type": "nonveg", "note": ""}, {"id": 54, "cat": "Non-veg sandwiches", "name": "Chicken zinger chipotle", "price": 180, "type": "nonveg", "note": ""}, {"id": 55, "cat": "Non-veg sandwiches", "name": "Butter chicken", "price": 140, "type": "nonveg", "note": ""}, {"id": 56, "cat": "Non-veg sandwiches", "name": "Chicken pizza", "price": 150, "type": "nonveg", "note": ""}, {"id": 57, "cat": "Non-veg sandwiches", "name": "Mexican chicken cheese", "price": 150, "type": "nonveg", "note": ""}, {"id": 58, "cat": "Breads & roti", "name": "Simple garlic bread", "price": 80, "type": "veg", "note": ""}, {"id": 59, "cat": "Breads & roti", "name": "Stuffed garlic bread", "price": 140, "type": "veg", "note": ""}, {"id": 60, "cat": "Breads & roti", "name": "Side cheese garlic bread", "price": 30, "type": "veg", "note": ""}, {"id": 61, "cat": "Breads & roti", "name": "Cheese stuffed dipped egg bread roll", "price": 140, "type": "nonveg", "note": ""}, {"id": 62, "cat": "Breads & roti", "name": "Tawa roti", "price": 15, "type": "veg", "note": ""}, {"id": 63, "cat": "Breads & roti", "name": "Butter tawa roti", "price": 20, "type": "veg", "note": ""}, {"id": 64, "cat": "Breads & roti", "name": "Butter naan", "price": 40, "type": "veg", "note": ""}, {"id": 65, "cat": "Breads & roti", "name": "Simple naan", "price": 30, "type": "veg", "note": ""}, {"id": 66, "cat": "Hot dogs", "name": "Classic NY style hot dog", "price": 120, "type": "nonveg", "note": ""}, {"id": 67, "cat": "Hot dogs", "name": "Chicken minced tikka hot dog", "price": 150, "type": "nonveg", "note": ""}, {"id": 68, "cat": "Hot dogs", "name": "Chicken makhani hot dog", "price": 140, "type": "nonveg", "note": ""}, {"id": 69, "cat": "Hot dogs", "name": "Spicy chicken hot dog", "price": 120, "type": "nonveg", "note": ""}, {"id": 70, "cat": "Hot dogs", "name": "Chicken cheesy hot dog", "price": 160, "type": "nonveg", "note": ""}, {"id": 71, "cat": "Hot dogs", "name": "Chicken pizza hot dog", "price": 160, "type": "nonveg", "note": ""}, {"id": 72, "cat": "Veg rolls", "name": "Veg roll", "price": 60, "type": "veg", "note": ""}, {"id": 73, "cat": "Veg rolls", "name": "Paneer roll", "price": 120, "type": "veg", "note": ""}, {"id": 74, "cat": "Veg rolls", "name": "Veg noodles roll", "price": 130, "type": "veg", "note": ""}, {"id": 75, "cat": "Veg rolls", "name": "Cheese & corn roll", "price": 120, "type": "veg", "note": ""}, {"id": 76, "cat": "Veg rolls", "name": "Cheese & mac roll", "price": 140, "type": "veg", "note": ""}, {"id": 77, "cat": "Veg rolls", "name": "Veg cheese roll", "price": 140, "type": "veg", "note": ""}, {"id": 78, "cat": "Veg rolls", "name": "Veg deluxe roll", "price": 150, "type": "veg", "note": ""}, {"id": 79, "cat": "Veg rolls", "name": "Veg tahani roll", "price": 140, "type": "veg", "note": ""}, {"id": 80, "cat": "Veg rolls", "name": "Paneer tandoori chipotle roll", "price": 150, "type": "veg", "note": ""}, {"id": 81, "cat": "Veg rolls", "name": "Chilli paneer roll", "price": 130, "type": "veg", "note": ""}, {"id": 82, "cat": "Veg rolls", "name": "Kadhai paneer roll", "price": 160, "type": "veg", "note": ""}, {"id": 83, "cat": "Veg rolls", "name": "Paneer makhani roll", "price": 140, "type": "veg", "note": ""}, {"id": 84, "cat": "Veg rolls", "name": "Mexican roll", "price": 140, "type": "veg", "note": ""}, {"id": 85, "cat": "Non-veg rolls", "name": "Egg roll", "price": 70, "type": "nonveg", "note": ""}, {"id": 86, "cat": "Non-veg rolls", "name": "Double egg roll", "price": 100, "type": "nonveg", "note": ""}, {"id": 87, "cat": "Non-veg rolls", "name": "Chicken roll", "price": 120, "type": "nonveg", "note": ""}, {"id": 88, "cat": "Non-veg rolls", "name": "Chicken egg roll", "price": 130, "type": "nonveg", "note": ""}, {"id": 89, "cat": "Non-veg rolls", "name": "Chicken noodles roll", "price": 150, "type": "nonveg", "note": ""}, {"id": 90, "cat": "Non-veg rolls", "name": "Chicken cheese roll", "price": 150, "type": "nonveg", "note": ""}, {"id": 91, "cat": "Non-veg rolls", "name": "Chicken deluxe roll", "price": 180, "type": "nonveg", "note": ""}, {"id": 92, "cat": "Non-veg rolls", "name": "Chicken tahani roll", "price": 150, "type": "nonveg", "note": ""}, {"id": 93, "cat": "Non-veg rolls", "name": "Chicken tandoori chipotle roll", "price": 160, "type": "nonveg", "note": ""}, {"id": 94, "cat": "Non-veg rolls", "name": "Crispy fried chicken roll", "price": 140, "type": "nonveg", "note": ""}, {"id": 95, "cat": "Non-veg rolls", "name": "Chicken minced jumbo roll", "price": 240, "type": "nonveg", "note": ""}, {"id": 96, "cat": "Non-veg rolls", "name": "Kadhai chicken roll", "price": 160, "type": "nonveg", "note": ""}, {"id": 97, "cat": "Non-veg rolls", "name": "Butter chicken roll", "price": 150, "type": "nonveg", "note": ""}, {"id": 98, "cat": "Non-veg rolls", "name": "Chicken Mexican roll", "price": 160, "type": "nonveg", "note": ""}, {"id": 99, "cat": "Pita pockets — with hummus", "name": "Paneer shawarma", "price": 120, "type": "veg", "note": ""}, {"id": 100, "cat": "Pita pockets — with hummus", "name": "Butter paneer", "price": 120, "type": "veg", "note": ""}, {"id": 101, "cat": "Pita pockets — with hummus", "name": "Mexican pita pocket", "price": 110, "type": "veg", "note": ""}, {"id": 102, "cat": "Pita pockets — with hummus", "name": "Coleslaw", "price": 100, "type": "veg", "note": ""}, {"id": 103, "cat": "Pita pockets — with hummus", "name": "Paneer tikka", "price": 140, "type": "veg", "note": ""}, {"id": 104, "cat": "Pita pockets — with hummus", "name": "Cheese and corn", "price": 120, "type": "veg", "note": ""}, {"id": 105, "cat": "Pita pockets — with hummus", "name": "Chilli paneer", "price": 160, "type": "veg", "note": ""}, {"id": 106, "cat": "Pita pockets — with hummus", "name": "Paprika corn ribs", "price": 130, "type": "veg", "note": ""}, {"id": 107, "cat": "Pita pockets — with hummus", "name": "Tandoori mayo fries", "price": 130, "type": "veg", "note": ""}, {"id": 108, "cat": "Pita pockets — with hummus", "name": "Chicken shawarma", "price": 140, "type": "nonveg", "note": ""}, {"id": 109, "cat": "Pita pockets — with hummus", "name": "Butter chicken", "price": 140, "type": "nonveg", "note": ""}, {"id": 110, "cat": "Pita pockets — with hummus", "name": "Chicken Mexican pita pocket", "price": 130, "type": "nonveg", "note": ""}, {"id": 111, "cat": "Pita pockets — with hummus", "name": "Coleslaw chicken", "price": 120, "type": "nonveg", "note": ""}, {"id": 112, "cat": "Pita pockets — with hummus", "name": "Chicken tikka", "price": 160, "type": "nonveg", "note": ""}, {"id": 113, "cat": "Pita pockets — with hummus", "name": "Cheesy chicken and corn", "price": 150, "type": "nonveg", "note": ""}, {"id": 114, "cat": "Pita pockets — with hummus", "name": "Crispy chicken", "price": 140, "type": "nonveg", "note": ""}, {"id": 115, "cat": "Pita pockets — with hummus", "name": "Chilli chicken", "price": 140, "type": "nonveg", "note": ""}, {"id": 116, "cat": "Chicken pizza", "name": "Chicken corn golden delight", "price": [290, 390], "type": "nonveg", "note": "Small 4 slices / Medium 8 slices"}, {"id": 117, "cat": "Chicken pizza", "name": "Butter chicken pizza", "price": [300, 400], "type": "nonveg", "note": "Small 4 slices / Medium 8 slices"}, {"id": 118, "cat": "Chicken pizza", "name": "Double cheese chicken margherita", "price": [340, 440], "type": "nonveg", "note": "Small 4 slices / Medium 8 slices"}, {"id": 119, "cat": "Chicken pizza", "name": "Thin crust margherita", "price": [380, 480], "type": "nonveg", "note": "Small 4 slices / Medium 8 slices"}, {"id": 120, "cat": "Chicken pizza", "name": "Chicken & veg fiesta", "price": [310, 410], "type": "nonveg", "note": "Small 4 slices / Medium 8 slices"}, {"id": 121, "cat": "Chicken pizza", "name": "PPR BBQ onion", "price": [250, 350], "type": "nonveg", "note": "Small 4 slices / Medium 8 slices"}, {"id": 122, "cat": "Chicken pizza", "name": "Chicken tikka pizza", "price": [290, 390], "type": "nonveg", "note": "Small 4 slices / Medium 8 slices"}, {"id": 123, "cat": "Chicken pizza", "name": "Non-veg supreme", "price": [260, 360], "type": "nonveg", "note": "Small 4 slices / Medium 8 slices"}, {"id": 124, "cat": "Chicken pizza", "name": "Chicken farm house", "price": [280, 380], "type": "nonveg", "note": "Small 4 slices / Medium 8 slices"}, {"id": 125, "cat": "Chicken pizza", "name": "Chilli chicken pizza", "price": [250, 350], "type": "nonveg", "note": "Small 4 slices / Medium 8 slices"}, {"id": 126, "cat": "Chicken pizza", "name": "Chicken Mexican", "price": [250, 350], "type": "nonveg", "note": "Small 4 slices / Medium 8 slices"}, {"id": 127, "cat": "Chicken pizza", "name": "Chicken sausage pizza", "price": [200, 300], "type": "nonveg", "note": "Small 4 slices / Medium 8 slices"}, {"id": 128, "cat": "Chicken pizza", "name": "Low cheese chicken pizza", "price": [220, 320], "type": "nonveg", "note": "Small 4 slices / Medium 8 slices"}, {"id": 129, "cat": "Chicken pizza", "name": "Chicago style deep dish pizza", "price": [400, 500], "type": "nonveg", "note": "Small 4 slices / Medium 8 slices"}, {"id": 130, "cat": "Chicken pizza", "name": "Chicken double decker pizza", "price": [350, 450], "type": "nonveg", "note": "Small 4 slices / Medium 8 slices"}, {"id": 131, "cat": "Chicken pizza", "name": "Pizza alfredo", "price": [290, 390], "type": "nonveg", "note": "Small 4 slices / Medium 8 slices"}, {"id": 132, "cat": "Chicken pizza", "name": "Molten cheese pizza", "price": [370, 470], "type": "nonveg", "note": "Small 4 slices / Medium 8 slices"}, {"id": 133, "cat": "Veg pasta", "name": "Penne white sauce", "price": 130, "type": "veg", "note": ""}, {"id": 134, "cat": "Veg pasta", "name": "Penne red sauce", "price": 100, "type": "veg", "note": ""}, {"id": 135, "cat": "Veg pasta", "name": "Penne smoky pink sauce", "price": 120, "type": "veg", "note": ""}, {"id": 136, "cat": "Veg pasta", "name": "Spaghetti aglio e olio", "price": 170, "type": "veg", "note": ""}, {"id": 137, "cat": "Veg pasta", "name": "Cheese & tandoori mayo pasta", "price": 130, "type": "veg", "note": ""}, {"id": 138, "cat": "Veg pasta", "name": "Pizza penne pasta", "price": 160, "type": "veg", "note": ""}, {"id": 139, "cat": "Veg pasta", "name": "Spaghetti alfredo", "price": 220, "type": "veg", "note": ""}, {"id": 140, "cat": "Veg pasta", "name": "Spaghetti margherita", "price": 220, "type": "veg", "note": ""}, {"id": 141, "cat": "Non-veg pasta", "name": "Penne white sauce", "price": 150, "type": "nonveg", "note": ""}, {"id": 142, "cat": "Non-veg pasta", "name": "Penne red sauce", "price": 120, "type": "nonveg", "note": ""}, {"id": 143, "cat": "Non-veg pasta", "name": "Penne smoky pink sauce", "price": 140, "type": "nonveg", "note": ""}, {"id": 144, "cat": "Non-veg pasta", "name": "Spaghetti aglio e olio", "price": 190, "type": "nonveg", "note": ""}, {"id": 145, "cat": "Non-veg pasta", "name": "Cheese & tandoori mayo pasta", "price": 150, "type": "nonveg", "note": ""}, {"id": 146, "cat": "Non-veg pasta", "name": "Pizza penne pasta", "price": 180, "type": "nonveg", "note": ""}, {"id": 147, "cat": "Non-veg pasta", "name": "Spaghetti alfredo", "price": 280, "type": "nonveg", "note": ""}, {"id": 148, "cat": "Non-veg pasta", "name": "Spaghetti margherita", "price": 280, "type": "nonveg", "note": ""}];
+const CATS = ["Fries", "Veg snacks", "Non-veg snacks", "Veg sandwiches", "Non-veg sandwiches", "Breads & roti", "Hot dogs", "Veg rolls", "Non-veg rolls", "Pita pockets — with hummus", "Chicken pizza", "Veg pasta", "Non-veg pasta"];
+const PHONE = "918486541003";
+let cart = {}; // key = id+sizeIndex -> {key,id,sizeLabel,qty}
+let filterType = "all", filterCat = "All", query = "";
+try { cart = JSON.parse(localStorage.getItem("arkedia-cart") || "{}"); } catch(e){ cart = {}; }
+const sizes = {}; // itemId -> selected size index (0 small / 1 medium)
+
+const money = n => "₹" + n.toLocaleString("en-IN");
+const isPizza = it => Array.isArray(it.price);
+const priceOf = (it, si=0) => isPizza(it) ? it.price[si] : it.price;
+const sizeLabel = (it, si=0) => isPizza(it) ? (si===0 ? "Small (4 slices)" : "Medium (8 slices)") : "";
+const keyOf = (it, si=0) => it.id + "|" + si;
+const qtyInCart = (it, si=0) => (cart[keyOf(it,si)] || {}).qty || 0;
+
+function saveCart(){ try{ localStorage.setItem("arkedia-cart", JSON.stringify(cart)); }catch(e){} }
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),1600); }
+
+function itemHTML(it){
+  const si = sizes[it.id] || 0;
+  const q = qtyInCart(it, si);
+  const mark = `<span class="mark ${it.type}" title="${it.type==='veg'?'Veg':'Non-veg'}"></span>`;
+  let priceHTML, controls;
+  if (isPizza(it)){
+    priceHTML = `<span class="price">${money(it.price[si])} <small>/ ${money(it.price[1-si])}</small></span>`;
+    controls = `<div class="size-sel">
+      <button data-size="0" data-id="${it.id}" class="${si===0?'active':''}">Small<br>${money(it.price[0])}</button>
+      <button data-size="1" data-id="${it.id}" class="${si===1?'active':''}">Medium<br>${money(it.price[1])}</button></div>`;
+  } else {
+    priceHTML = `<span class="price">${money(it.price)}</span>`;
+    controls = "";
+  }
+  const addOrStepper = q>0
+    ? `<div class="stepper"><button data-dec="${it.id}" data-size="${si}" aria-label="Decrease">−</button><b>${q}</b><button data-inc="${it.id}" data-size="${si}" aria-label="Increase">+</button></div>`
+    : `<button class="add-btn" data-add="${it.id}" data-size="${si}">Add +</button>`;
+  const img = imgFor(it);
+  const priceLabel = isPizza(it) ? money(it.price[si]) : money(it.price);
+  return `<article class="card">
+    <div class="card-img"><img src="${img}" alt="${escapeHTML(it.name)}" loading="lazy" onerror="this.style.opacity=0"><span class="veg-badge"><span class="mark ${it.type}" title="${it.type==='veg'?'Veg':'Non-veg'}"></span></span><span class="price-badge">${priceLabel}</span></div>
+    <div class="card-body">
+    <div class="card-top"><h4>${escapeHTML(it.name)}</h4></div>
+    ${it.note?`<div class="note">${escapeHTML(it.note)}</div>`:""}
+    <div class="card-bottom"><div>${priceHTML}${controls?`<div style="margin-top:8px">${controls}</div>`:""}</div>${addOrStepper}</div>
+    </div>
+  </article>`;
+}
+function escapeHTML(s){ return s.replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function render(){
+  const root = document.getElementById("menuRoot");
+  const q = query.trim().toLowerCase();
+  let shown = 0, html = "";
+  for (const cat of CATS){
+    if (filterCat!=="All" && filterCat!==cat) continue;
+    const items = MENU.filter(it => it.cat===cat)
+      .filter(it => filterType==="all" || it.type===filterType)
+      .filter(it => !q || it.name.toLowerCase().includes(q) || it.cat.toLowerCase().includes(q));
+    if (!items.length) continue;
+    shown += items.length;
+    const extra = cat==="Chicken pizza" ? `<div class="cat-note">Small = 4 slices · Medium = 8 slices — pick a size on each pizza.</div>` : "";
+    const extra2 = cat.startsWith("Pita") ? `<div class="cat-note">All pita pockets served with hummus.</div>` : "";
+    html += `<div class="cat-head"><h3>${escapeHTML(cat)}</h3><span>${items.length} item${items.length>1?"s":""}</span></div>${extra2}${extra}<div class="grid">${items.map(itemHTML).join("")}</div>`;
+  }
+  root.innerHTML = html;
+  document.getElementById("empty").style.display = shown ? "none" : "block";
+}
+
+function renderCats(){
+  const nav = document.getElementById("catnav");
+  const all = ["All", ...CATS];
+  nav.innerHTML = all.map(c=>`<button data-cat="${escapeHTML(c)}" class="${c===filterCat?'active':''}">${escapeHTML(c)}</button>`).join("");
+}
+
+function cartTotals(){
+  let count=0,total=0;
+  for (const k in cart){ const l=cart[k]; count+=l.qty; total+=l.qty*l.price; }
+  return {count,total};
+}
+function waURL(){
+  const lines = Object.values(cart);
+  let msg = "Hi Arkedia! I'd like to order:";
+  for (const l of lines){
+    const it = MENU[l.id];
+    if (!it) continue;
+    msg += "\n\u2022 " + l.qty + " x " + it.name + (l.size ? " ("+l.size+")" : "") + " \u2014 " + money(l.price*l.qty);
+  }
+  msg += "\n\nTotal: " + money(cartTotals().total);
+  const nameEl = document.getElementById("custName");
+  const addrEl = document.getElementById("custAddr");
+  const name = nameEl ? nameEl.value.trim() : "";
+  const addr = addrEl ? addrEl.value.trim() : "";
+  if (name) msg += "\nName: " + name;
+  if (addr) msg += "\nNote: " + addr;
+  msg += "\n\n\u2014 Sent from the Arkedia website";
+  return "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg);
+}
+function refreshWA(){
+  const a = document.getElementById("waOrder");
+  if (a) a.href = waURL();
+}
+function renderCart(){
+  const {count,total} = cartTotals();
+  const badge = document.getElementById("cartCount");
+  badge.style.display = count? "grid":"none"; badge.textContent = count;
+  const box = document.getElementById("cartLines");
+  const lines = Object.values(cart);
+  box.innerHTML = lines.map(l=>{
+    const it = MENU[l.id];
+    return `<div class="cart-line"><div class="top"><div style="display:flex;gap:10px;align-items:center"><img class="cart-thumb" src="${imgFor(it)}" alt="" loading="lazy" onerror="this.style.opacity=0"><div><b>${escapeHTML(it.name)}</b><br><small>${escapeHTML(it.cat)}${l.size? " · "+escapeHTML(l.size):""}</small></div></div><b>${money(l.price*l.qty)}</b></div>
+    <div class="mini-stepper"><button data-cdec="${l.key}">−</button><b>${l.qty}</b><button data-cinc="${l.key}">+</button><button data-crem="${l.key}" style="width:auto;padding:0 8px;color:#c0392b">Remove</button></div></div>`;
+  }).join("");
+  document.getElementById("cartEmpty").style.display = lines.length? "none":"block";
+  document.getElementById("orderForm").style.display = lines.length? "block":"none";
+  document.getElementById("drawerFoot").style.display = lines.length? "block":"none";
+  document.getElementById("cartTotal").textContent = money(total);
+  refreshWA();
+}
+
+function changeQty(id, dataSize, delta){
+  const it = MENU[id]; const si = parseInt(dataSize||"0",10);
+  const k = keyOf(it,si);
+  const cur = (cart[k]||{qty:0}).qty;
+  const nq = cur + delta;
+  if (nq<=0) delete cart[k];
+  else cart[k] = {key:k,id:it.id,qty:nq,price:priceOf(it,si),size:sizeLabel(it,si)};
+  saveCart(); render(); renderCart();
+  if (delta>0) toast("Added · " + it.name);
+}
+
+document.addEventListener("click", e=>{
+  const t = e.target;
+  const add=t.closest("[data-add]"), inc=t.closest("[data-inc]"), dec=t.closest("[data-dec]"),
+        sz=t.closest("[data-size]"), cat=t.closest("[data-cat]"),
+        cinc=t.closest("[data-cinc]"), cdec=t.closest("[data-cdec]"), crem=t.closest("[data-crem]");
+  if (add){ changeQty(+add.dataset.add, add.dataset.size, 1); return; }
+  if (inc){ changeQty(+inc.dataset.inc, inc.dataset.size, 1); return; }
+  if (dec){ changeQty(+dec.dataset.dec, dec.dataset.size, -1); return; }
+  if (sz){ sizes[+sz.dataset.id]=+sz.dataset.size; render(); return; }
+  if (cat){ filterCat=cat.dataset.cat; renderCats(); render(); document.getElementById("menu").scrollIntoView({behavior:"smooth"}); return; }
+  if (cinc){ const l=cart[cinc.dataset.cinc]; if(l){l.qty++; saveCart(); render(); renderCart();} return; }
+  if (cdec){ const l=cart[cdec.dataset.cdec]; if(l){l.qty--; if(l.qty<=0)delete cart[l.key]; saveCart(); render(); renderCart();} return; }
+  if (crem){ delete cart[crem.dataset.crem]; saveCart(); render(); renderCart(); return; }
+});
+
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("[data-filter]").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); filterType=b.dataset.filter; render();
+}));
+document.getElementById("search").addEventListener("input", e=>{ query=e.target.value; render(); });
+["custName","custAddr"].forEach(id=>{ const el=document.getElementById(id); if(el) el.addEventListener("input", refreshWA); });
+
+const drawer=document.getElementById("drawer"), overlay=document.getElementById("overlay");
+function openCart(){ drawer.classList.add("open"); overlay.classList.add("open"); }
+function closeCart(){ drawer.classList.remove("open"); overlay.classList.remove("open"); }
+document.getElementById("cartOpen").addEventListener("click", openCart);
+document.getElementById("cartClose").addEventListener("click", closeCart);
+overlay.addEventListener("click", closeCart);
+document.getElementById("browseBtn").addEventListener("click", ()=>{ closeCart(); document.getElementById("menu").scrollIntoView({behavior:"smooth"}); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeCart(); });
+
+document.getElementById("waOrder").addEventListener("click", (e)=>{
+  refreshWA();
+  const url = waURL();
+  e.preventDefault();
+  const w = window.open(url, "_blank");
+  if (!w) { window.location.href = url; return; } // popup blocked -> same tab me kholo
+  toast("WhatsApp khul raha hai\u2026");
+});
+document.getElementById("fab").addEventListener("click", (e)=>{
+  if (Object.keys(cart).length){ e.preventDefault(); openCart(); }
+  // cart empty: let it act as a normal WhatsApp link (no popup to block)
+});
+
+renderCats(); render(); renderCart();
+</script>
+<script>window.__CF$cv$params={r:'a6f1522d4cc31907',t:'MTc5ODEzMzI5MQ==',u:'01a2a918988a751ab7b84427646b07a2',ut:'CjOYiVAFgVjvzfCi9NNuhjQGADul86HuDwvpAXW91e-kim8SEIihsn4atC1dWdLMtQOITTxkVqUBRMMVCuYu_tA-r6Lh215HP_24PkTojZXirnINViagTQyrnA6g_X8J4h_ZMXf0ZLOqXeq-ub9dYBkhERGv1gU498t91nznhYMmrcd301XS5Frua_cBTr82tw',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a6f1522d4cc31907',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>
